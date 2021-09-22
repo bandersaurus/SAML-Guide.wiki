@@ -61,11 +61,11 @@ You will also need to provide the vendor/developer with the following informatio
 	 1. The user is directed to a page with a standard login prompt when they attempt to launch the application
 	 2. The user experiences an endless loop of being redirected to Okta, and then back to the application's normal login page (which can't handle SAML assertions), then back to Okta, etc. This can occur when the application utilizes a custom or "vanity" domain (e.g. ht<span>tps://MyCompany.my.salesforce</span>.com) that is configured to redirect authentication to the IdP.
 		 - A simple way to help verify whether you are entering the correct value in the **Single Sign On URL** field is to simply try to navigate to it from a browser. If the URL is indeed the vendor's ACS, you should receive an error of some sort because you are navigating to the page without sending an assertion to it. If a login prompt appears instead, it is very likely that you have an incorrect Single Sign On URL.
- - If you receive an error message indicating that the username is invalid or not found, you'll first need to verify what username convention is expected on the SP side and then verify that Okta is indeed sending proper usernames in the assertion. You can verify what username the Okta application is sending by navigating to the application's "Assignments" tab and clicking the pencil icon next to an affected user. This will display the username that is being sent in the assertion, and will need to match the username on the SP side.
+ - If you receive an error message indicating that the username is invalid or not found, you'll first need to verify what username convention is expected on the SP side and then verify that Okta is indeed sending proper usernames in the assertion. For example, it's possible that the SP expects the username to be in *first initial.last name* format but Okta is sending a username in email address format. You can verify what username the Okta application is sending by navigating to the application's "Assignments" tab and clicking the pencil icon next to an affected user. This will display the username that is being sent in the assertion, and will need to match the username on the SP side.
  
 If you've installed SAML Tracer and use it to extract the SAML assertion, it will display the username as follows:
 
-```saml2:NameID Format="urn:oasis:names:tc:SAML:1.1:nameid-format:unspecified">user<@MyCompany.com</saml2:NameID```
+```saml2:NameID Format="urn:oasis:names:tc:SAML:1.1:nameid-format:unspecified">user@MyCompany.com</saml2:NameID```
 
 ## Deployment Best Practices
 Begin by verifying the following information from the Service Provider you intend to integrate with Okta:
